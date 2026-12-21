@@ -1,30 +1,54 @@
+
 package com.unpri.charactermanager;
-import com.unpri.charactermanager.model.Character;       // import class Character dari package model
-import com.unpri.charactermanager.model.CharacterType;   // import enum CharacterType
+
+import com.unpri.charactermanager.model.Character;
+import com.unpri.charactermanager.model.CharacterType;
 
 public class Main {
-    public static void main(String[] args) {              // method main: titik awal eksekusi program
 
-        System.out.println("=== Character Manager v0.1 ===");
+    public static void main(String[] args) {
 
-        // Membuat 3 object Character menggunakan constructor pertama
-        Character hero = new Character("Arjuna", CharacterType.WARRIOR, 5);
-        Character wizard = new Character("Merlin", CharacterType.MAGE, 3);
-        Character scout = new Character("Athena", CharacterType.ARCHER, 4);
+        System.out.println("=== CHARACTER MANAGER v0.1 ===");
 
-        // Menampilkan ketiganya menggunakan toString()
-        System.out.println(hero);
-        System.out.println(wizard);
-        System.out.println(scout);
+        // Membuat tiga karakter
+        Character arjuna = new Character("Arjuna", CharacterType.WARRIOR, 5);
+        Character merlin = new Character("Merlin", CharacterType.MAGE, 3);
+        Character athena = new Character("Athena", CharacterType.ARCHER, 4);
 
-        System.out.println();
-        System.out.println(">> " + hero.getName() + " level up!");
-        hero.setLevel(hero.getLevel() + 1);     // naik 1 level, HP & Attack dihitung ulang otomatis
-        System.out.println("After level up: " + hero);
+        // Menampilkan karakter
+        System.out.println(arjuna);
+        System.out.println(merlin);
+        System.out.println(athena);
 
-        System.out.println();
-        System.out.println(">> Nama karakter: " + hero.getName());
-        System.out.println(">> Jenis karakter: " + hero.getType());
-        System.out.println(">> HP saat ini: " + hero.getHitPoints());
+        // Demo level up
+        System.out.println("\n>> Arjuna level up!");
+
+        arjuna.setLevel(arjuna.getLevel() + 1);
+
+        System.out.println("After level up: " + arjuna);
+
+        // Mini Challenge
+        System.out.println("\n=== MINI CHALLENGE ===");
+
+        Character gandalf = new Character(
+            "Gandalf",
+            CharacterType.MAGE,
+            8
+        );
+
+        gandalf.setMana(100);
+
+        System.out.println("Karakter: " + gandalf);
+        System.out.println("Mana: " + gandalf.getMana());
+        System.out.println("Apakah masih hidup? " + gandalf.isAlive());
+
+        // Pengujian validasi
+        System.out.println("\n=== VALIDASI MANA ===");
+
+        try {
+            gandalf.setMana(-10);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Validasi berhasil: " + e.getMessage());
+        }
     }
 }
