@@ -271,7 +271,7 @@ SOUTH: Status bar yang menampilkan jumlah karakter dan versi aplikasi.
 
 # GANTI WARNA
 
-![WARNA](<GANTI WARNA.png>)
+![ganti warna](image.png)
 
 
 ## Tabel pengamatan resize (prediksi vs hasil)
@@ -286,6 +286,7 @@ Kesimpulannya, tata letak BorderLayout bekerja sesuai rancangan: hanya CENTER ya
 
 ## Struktur panel bersarang
 MainWindow memakai BorderLayout dengan empat wilayah, dan setiap wilayah berisi panel yang tersusun bersarang. NORTH berisi panel pembungkus top yang memuat header (judul di kiri, jumlah karakter di kanan) dan panel statistik GridLayout 2x2. CENTER berisi JScrollPane yang membungkus panel holder, dan di NORTH holder ada panel cards ber- GridLayout yang menampung kartu karakter. EAST berisi legenda BoxLayout vertikal yang diturunkan dari CharacterType.values(), dan SOUTH berisi bar status dengan teks di kiri dan versi di kanan.
+
 
 CharacterManager/
 │
@@ -304,13 +305,15 @@ CharacterManager/
 ├── OUTPUT_TP05.png
 ├── SEBELUM_TP08.png
 ├── SESUDAH_TP08.png
-├── SEBELUM.TP08.png
+├── SEBELUM.TP10.png
 ├── SESUDAH_10.png
 ├── WIREFRAME.png
 ├── LEBAR.png
 ├── DIKECILKAN.png
 ├──GANTI WARNA.png
 └── README.md
+
+
 
 ##  Panel Tambahan: Statistik GridLayout 2x2
 
