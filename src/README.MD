@@ -81,7 +81,7 @@ character-manager-perbaikan/
 
 Dokumen analisis Bagian D:
 
-[TP3](https://drive.google.com/file/d/1a5pzSZgiHmdTFMs5o29KIncLWAodGXss/view?usp=drive_link)
+[TP3] (https://drive.google.com/file/d/1a5pzSZgiHmdTFMs5o29KIncLWAodGXss/view?usp=drive_link)
 
 ---
 
@@ -125,7 +125,7 @@ CharacterManager/
 └── README.md
 
 ## Analisis Bagian D TP5 (Google Docs)
-[TP05](https://drive.google.com/file/d/1lgrbDsuZ1SNDt5Mzoey_uO7kUBmcxiTZ/view?usp=drive_link)
+[TP05] (https://drive.google.com/file/d/1lgrbDsuZ1SNDt5Mzoey_uO7kUBmcxiTZ/view?usp=drive_link)
 
 # TP8 — Character Manager Sprint #3
 Pada sprint ini aplikasi berpindah dari console ke GUI. Ditambahkan class MainWindow (package view, extends JFrame) yang menampilkan daftar karakter secara dinamis lewat loop, ditambah statistik "Rata-rata Level" di bawah daftar. Main.java menjalankan jendela lewat SwingUtilities.invokeLater().
