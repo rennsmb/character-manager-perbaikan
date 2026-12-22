@@ -153,9 +153,8 @@ Pengujian dilakukan menggunakan beberapa karakter dengan tipe, level, dan attack
 
 
 
-## 📁 Struktur Folder Proyek (Sprint 2 - AP5 / TP5)
-
 ## Struktur Folder Project
+
 
 ```text
 character-manager-perbaikan/
@@ -177,7 +176,8 @@ character-manager-perbaikan/
 └── README.md
 ```
 
-readme
+
+
 ## Analisis Bagian D TP5 (Google Docs)
 [TP05] (https://drive.google.com/file/d/1lgrbDsuZ1SNDt5Mzoey_uO7kUBmcxiTZ/view?usp=drive_link)
 
