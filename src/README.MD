@@ -160,6 +160,8 @@ Pada pengembangan v0.3, ditambahkan dua karakter baru:
 
 2. Ling (MAGE)
 ## Struktur folder
+
+
 CharacterManager/
 │
 ├── src/
@@ -179,5 +181,7 @@ CharacterManager/
 ├── SESUDAH_TP08.png
 └── README.md
 
+
+
 ## Analisis Bagian D TP8 (Google Docs)
-[08](https://docs.google.com/document/d/1HUeWjLftskILc-ugDS0gc9JHdNEDlhJl/edit?usp=drive_link&ouid=112205440563882970961&rtpof=true&sd=true)
+[tp08] (https://docs.google.com/document/d/1YuEIZYQUmCn2x4hWjGpoxQuur9U8UZ96/edit?usp=drive_link&ouid=112205440563882970961&rtpof=true&sd=true)
