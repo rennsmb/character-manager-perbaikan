@@ -1,30 +1,42 @@
+
 package com.unpri.charactermanager;
-import com.unpri.charactermanager.model.Character;       // import class Character dari package model
-import com.unpri.charactermanager.model.CharacterType;   // import enum CharacterType
+
+import com.unpri.charactermanager.model.Character;
+import com.unpri.charactermanager.model.CharacterType;
 
 public class Main {
-    public static void main(String[] args) {              // method main: titik awal eksekusi program
 
-        System.out.println("=== Character Manager v0.1 ===");
+    public static void main(String[] args) {
 
-        // Membuat 3 object Character menggunakan constructor pertama
-        Character hero = new Character("Arjuna", CharacterType.WARRIOR, 5);
-        Character wizard = new Character("Merlin", CharacterType.MAGE, 3);
-        Character scout = new Character("Athena", CharacterType.ARCHER, 4);
-
-        // Menampilkan ketiganya menggunakan toString()
-        System.out.println(hero);
-        System.out.println(wizard);
-        System.out.println(scout);
-
+        System.out.println("=== CHARACTER MANAGER ===");
         System.out.println();
-        System.out.println(">> " + hero.getName() + " level up!");
-        hero.setLevel(hero.getLevel() + 1);     // naik 1 level, HP & Attack dihitung ulang otomatis
-        System.out.println("After level up: " + hero);
 
+        // Membuat objek karakter
+        Character arjuna = new Character("Arjuna", CharacterType.WARRIOR, 5);
+        Character merlin = new Character("Merlin", CharacterType.MAGE, 3);
+        Character athena = new Character("Athena", CharacterType.ARCHER, 4);
+
+        // Menampilkan data karakter
+        System.out.println("Character 1: " + arjuna.getName());
+        System.out.println("Type: " + arjuna.getType());
+        System.out.println("Level: " + arjuna.getLevel());
         System.out.println();
-        System.out.println(">> Nama karakter: " + hero.getName());
-        System.out.println(">> Jenis karakter: " + hero.getType());
-        System.out.println(">> HP saat ini: " + hero.getHitPoints());
+
+        System.out.println("Character 2: " + merlin.getName());
+        System.out.println("Type: " + merlin.getType());
+        System.out.println("Level: " + merlin.getLevel());
+        System.out.println();
+
+        System.out.println("Character 3: " + athena.getName());
+        System.out.println("Type: " + athena.getType());
+        System.out.println("Level: " + athena.getLevel());
+
+        // Memeriksa kondisi karakter
+        System.out.println();
+        System.out.println("=== IS ALIVE CHECK ===");
+
+        System.out.println("Arjuna is alive: " + arjuna.isAlive());
+        System.out.println("Merlin is alive: " + merlin.isAlive());
+        System.out.println("Athena is alive: " + athena.isAlive());
     }
 }

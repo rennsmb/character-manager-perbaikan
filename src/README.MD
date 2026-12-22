@@ -2,12 +2,11 @@
 
 ## Deskripsi
 
-Deskripsi Project
-Character Manager merupakan project Java yang dikembangkan untuk memenuhi tugas TP3 mata kuliah Java Visual SIH-6406 di Universitas Prima Indonesia.
+Character Manager merupakan program sederhana berbasis Java yang dibuat untuk menerapkan konsep dasar Object-Oriented Programming (OOP). Program ini mengimplementasikan class, object, constructor, enum, encapsulation, getter, setter, serta method untuk memeriksa kondisi karakter menggunakan isAlive().
 
-Project ini menerapkan konsep Object-Oriented Programming (OOP), khususnya Encapsulation, Constructor, Getter, Setter, dan Enum. Program digunakan untuk membuat dan mengelola karakter dengan atribut nama, jenis karakter, level, HP, attack, dan mana.
+Program ini menampilkan tiga karakter, yaitu Arjuna, Merlin, dan Athena, dengan jenis dan level yang berbeda. Selain itu, program melakukan pemeriksaan apakah setiap karakter masih hidup berdasarkan nilai HP yang dimiliki.
 
-Selain itu, program memiliki fitur level up untuk meningkatkan level karakter serta method isAlive() untuk memeriksa kondisi karakter berdasarkan jumlah HP.
+
 ## Informasi Project
 
 | Keterangan | Detail |
@@ -47,26 +46,24 @@ Selain itu, program memiliki fitur level up untuk meningkatkan level karakter se
 
 Screenshot berikut menunjukkan hasil eksekusi program, termasuk tiga karakter, demo level up, dan pengujian isAlive().
 
-![TP03](OUTPUT.03.png)
-## Struktur Folder
 
-```text
+![hasil output ](image.png)
+
+## Struktur Folder
 character-manager-perbaikan/
-│
 ├── src/
 │   └── com/
 │       └── unpri/
 │           └── charactermanager/
-│               ├── Main.java
-│               └── model/
-│                   ├── Character.java
-│                   └── CharacterType.java
-│
-├── OUTPUT.03.png
-│   
-│
+│               ├── model/
+│               │   ├── Character.java
+│               │   └── CharacterType.java
+│               └── Main.java
+├── image.png
 └── README.md
-```
+
+
+
 
 
 ## Identitas Mahasiswa
@@ -77,13 +74,11 @@ character-manager-perbaikan/
 - Mata Kuliah: Java Visual SIH-6406
 - Universitas: Universitas Prima Indonesia
 
-## Dokumentasi Analisis Desain
+# Dokumentasi Analisis Desain
+[tp 03] (https://drive.google.com/file/d/1a5pzSZgiHmdTFMs5o29KIncLWAodGXss/view?usp=drive_link)
 
-Dokumen analisis Bagian D:
 
-[TP3](https://drive.google.com/file/d/1a5pzSZgiHmdTFMs5o29KIncLWAodGXss/view?usp=drive_link)
 
----
 
-Tugas TP3 — Character Manager  
-Java Visual SIH-6406
+-
+
