@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager.model;
 
 public class Character {
@@ -14,29 +15,35 @@ public class Character {
     // Constructor pertama
     public Character(String name, CharacterType type, int level) {
 
+        // Validasi nama
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException(
                 "Nama tidak boleh kosong"
             );
         }
 
+        // Validasi tipe
         if (type == null) {
             throw new IllegalArgumentException(
-                "Tipe tidak boleh null"
+                "Role wajib dipilih"
             );
         }
 
+        // Validasi level
         if (level < 1 || level > 99) {
             throw new IllegalArgumentException(
-                "Level harus antara 1 sampai 99"
+                "Level harus 1-99"
             );
         }
 
+        // Inisialisasi atribut
+        this.id = 0;
         this.name = name;
         this.type = type;
+        this.level = level;
         this.mana = 0;
 
-        this.level = level;
+        // Menghitung statistik berdasarkan level
         this.hitPoints = 100 + (level * 10);
         this.attackPower = 10 + (level * 5);
     }
@@ -61,6 +68,7 @@ public class Character {
     }
 
     public void setName(String name) {
+
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException(
                 "Nama tidak boleh kosong"
@@ -76,6 +84,7 @@ public class Character {
     }
 
     public void setType(CharacterType type) {
+
         if (type == null) {
             throw new IllegalArgumentException(
                 "Tipe tidak boleh null"
@@ -91,6 +100,7 @@ public class Character {
     }
 
     public void setLevel(int level) {
+
         if (level < 1 || level > 99) {
             throw new IllegalArgumentException(
                 "Level harus antara 1 sampai 99"
@@ -128,6 +138,7 @@ public class Character {
     }
 
     public void setMana(int mana) {
+
         if (mana < 0) {
             throw new IllegalArgumentException(
                 "Mana tidak boleh negatif"

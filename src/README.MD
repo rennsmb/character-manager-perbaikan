@@ -324,3 +324,362 @@ Output perintah di atas kosong, artinya tidak ada perubahan di Character.java, C
 
 ## Analisis Bagian D TP12 (Google Docs)
 [12] (https://drive.google.com/file/d/1opbcdrxmuxVT-N2Gv8sZAClrZf9WNlP7/view?usp=drive_link)
+
+
+# CHARACTER MANAGER
+## TP14 · AP19 — Character Manager Sprint #6
+### Form Input, Validasi & Analisis MVC
+
+**Mata Kuliah:** Java Visual (SIH-6406)  
+**Universitas:** Universitas Prima Indonesia  
+**Fakultas:** Sains dan Teknologi  
+**Program Studi:** Sistem Informasi  
+**CPMK:** 2  
+**SCPMK:** 6  
+**Sprint:** 6  
+**Versi Aplikasi:** v0.6  
+
+---
+
+## 1. Deskripsi Project
+
+Character Manager merupakan aplikasi desktop berbasis Java Swing yang digunakan untuk mengelola data karakter berdasarkan nama, tipe karakter (role), dan level.
+
+Pada Sprint #6, aplikasi dikembangkan dengan menambahkan fitur form input karakter, validasi data, serta integrasi antara komponen View dan Model menggunakan konsep Model-View-Controller (MVC).
+
+Pengembangan ini bertujuan untuk memastikan bahwa data yang dimasukkan pengguna telah memenuhi ketentuan sebelum disimpan ke dalam daftar karakter.
+
+Selain itu, validasi juga diterapkan pada Model agar aturan bisnis tetap terlindungi meskipun data berasal dari luar tampilan aplikasi.
+
+## 2. Fitur yang Dikembangkan
+
+### 2.1 Form Input Karakter
+
+Form input dibuat menggunakan Java Swing dengan tiga komponen utama:
+
+| Komponen | Fungsi |
+|---|---|
+| JTextField | Memasukkan nama karakter |
+| JComboBox | Memilih tipe karakter |
+| JSpinner | Menentukan level karakter dari 1–99 |
+| JButton | Menambahkan karakter |
+| JLabel | Menampilkan pesan validasi |
+
+Form dirancang agar pengguna dapat memasukkan data karakter dengan lebih mudah dan mengurangi kemungkinan kesalahan input.
+
+### 2.2 Validasi Nama
+
+Validasi nama dilakukan secara berurutan melalui empat tahap:
+
+1. **Kelengkapan:** Memastikan nama tidak kosong.
+2. **Panjang:** Memastikan nama tidak melebihi batas karakter yang ditentukan.
+3. **Format:** Memastikan nama sesuai aturan penulisan.
+4. **Keunikan:** Memastikan nama belum digunakan oleh karakter lain.
+
+Input nama dibersihkan menggunakan `trim()` sebelum diperiksa dan disimpan.
+
+### 2.3 Validasi Level
+
+Komponen JSpinner digunakan untuk membatasi level karakter dari 1 sampai 99.
+
+Sebelum nilai dibaca, aplikasi menjalankan `commitEdit()` agar nilai yang sedang diedit diproses terlebih dahulu.
+
+### 2.4 Validasi pada Model
+
+Model bertanggung jawab menjaga aturan bisnis agar data yang tidak valid tidak dapat dibuat.
+
+Ketentuan validasi pada constructor Character meliputi:
+
+- Nama tidak boleh kosong.
+- Role tidak boleh bernilai null.
+- Level harus berada pada rentang 1–99.
+- Karakter dengan role MAGE tidak boleh memiliki level lebih dari 60.
+
+Jika data tidak memenuhi ketentuan, Model akan menghasilkan `IllegalArgumentException`.
+
+### 2.5 Mini-Challenge: Batas Level MAGE
+
+Pada Sprint #6 ditambahkan aturan khusus bahwa karakter dengan role MAGE hanya diperbolehkan memiliki level maksimal 60.
+
+Aturan ini diletakkan pada package Model karena merupakan aturan bisnis, bukan sekadar aturan tampilan.
+
+Dengan demikian, validasi tetap berlaku meskipun karakter dibuat melalui sumber data lain, seperti file JSON.
+
+## 3. Struktur Project
+
+```text
+CharacterManager/
+│
+├── src/
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               │
+│               ├── model/
+│               │   ├── Character.java
+│               │   ├── CharacterManager.java
+│               │   └── CharacterType.java
+│               │
+│               ├── view/
+│               │   ├── AppTheme.java
+│               │   ├── MainWindow.java
+│               │   └── CharacterFormPanel.java
+│               │
+│               └── Main.java
+│
+├── OUTPUT.03.png
+├── OUTPUT_TP05.png
+├── SEBELUM_TP08.png
+├── SESUDAH_TP08.png
+├── SEBELUM.TP08.png
+├── SESUDAH_10.png
+├── WIREFRAME.png
+├── LEBAR.png
+├── DIKECILKAN.png
+├──GANTI WARNA.png
+└── README.md
+```
+
+## 4. Implementasi MVC
+
+Aplikasi menggunakan pemisahan tanggung jawab berdasarkan konsep MVC.
+
+| Lapisan | Class | Tanggung Jawab |
+|---|---|---|
+| Model | Character.java | Menyimpan data dan memvalidasi aturan karakter |
+| Model | CharacterManager.java | Mengelola daftar karakter dan memeriksa nama duplikat |
+| Model | CharacterType.java | Menentukan tipe karakter |
+| View | CharacterFormPanel.java | Menyediakan form input dan menampilkan pesan validasi |
+| View | MainWindow.java | Menampilkan daftar karakter dan memperbarui tampilan |
+| View | AppTheme.java | Mengatur warna, font, dan tampilan aplikasi |
+| Controller | ActionListener | Menangani aksi pengguna dan proses penambahan karakter |
+| Main | Main.java | Membuat objek Model dan menjalankan aplikasi |
+
+Pemisahan ini membuat kode lebih terstruktur dan memudahkan pengembangan fitur berikutnya.
+
+5. Aturan Validasi Tambahan
+
+Selain ketentuan utama, dikembangkan dua aturan validasi tambahan.
+
+No.
+
+Aturan
+
+Lapisan
+
+Alasan
+
+1
+
+Nama tidak boleh mengandung spasi berulang
+
+View
+
+Berhubungan dengan format input pengguna
+
+2
+
+Jumlah karakter dibatasi maksimal 20
+
+Model
+
+Menjadi aturan bisnis yang harus berlaku untuk semua sumber input
+
+Kedua aturan tersebut merupakan aturan tambahan yang diterapkan untuk meningkatkan konsistensi data dan menjaga pengelolaan karakter.
+
+6. Tabel Pengujian Validasi
+
+Pengujian dilakukan untuk mengetahui apakah sistem mampu menerima data valid dan menolak data yang tidak sesuai aturan.
+
+No.
+
+Input
+
+Hasil Diharapkan
+
+Hasil Nyata
+
+Lapisan
+
+1
+
+Nama kosong
+
+Ditolak
+
+Isi setelah pengujian
+
+View
+
+2
+
+Nama terlalu panjang
+
+Ditolak
+
+Isi setelah pengujian
+
+View
+
+3
+
+Nama mengandung format tidak valid
+
+Ditolak
+
+Isi setelah pengujian
+
+View
+
+4
+
+Nama sudah digunakan
+
+Ditolak
+
+Isi setelah pengujian
+
+View
+
+5
+
+Role tidak dipilih
+
+Ditolak
+
+Isi setelah pengujian
+
+Model
+
+6
+
+Level 0
+
+Ditolak
+
+Isi setelah pengujian
+
+Model
+
+7
+
+MAGE level 61
+
+Ditolak
+
+Isi setelah pengujian
+
+Model
+
+8
+
+Nama valid dan unik
+
+Karakter berhasil ditambahkan
+
+Isi setelah pengujian
+
+View dan Model
+
+9
+
+Jumlah karakter melebihi 20
+
+Ditolak
+
+Isi setelah pengujian
+
+Model
+
+10
+
+Nama memiliki spasi berulang
+
+Ditolak
+
+Isi setelah pengujian
+
+View
+
+Catatan: Kolom hasil nyata harus diisi berdasarkan pengujian aplikasi yang benar-benar dilakukan. Jika hasil berbeda dari harapan, lakukan pemeriksaan pada aturan validasi dan dokumentasikan tindakan perbaikannya.
+
+# 7. Screenshot Implementasi
+
+7.1 Error Nama Kosong
+
+Menunjukkan pesan validasi ketika pengguna mencoba menambahkan karakter tanpa mengisi nama.
+![ERROR](error.png)
+
+
+7.2 Error Nama Duplikat
+
+Menunjukkan pesan ketika pengguna memasukkan nama karakter yang sudah terdapat dalam daftar.
+![NAMA](<NAMA ERROR.png>)
+
+
+7.3 Berhasil Menambahkan Karakter
+
+Menunjukkan tampilan aplikasi setelah karakter berhasil ditambahkan dan daftar karakter diperbarui.
+![DITAMBAHKAN](<CHARACTER DITAMBAHKAN.png>)
+
+
+# 8. Pembaruan Tampilan dengan refreshList()
+
+Setelah karakter berhasil ditambahkan, daftar karakter diperbarui menggunakan method refreshList().
+
+Method tersebut bertugas mengambil data terbaru dari CharacterManager dan menampilkan kembali kartu karakter pada MainWindow.
+
+Setelah komponen diperbarui, aplikasi memanggil:
+
+cardsPanel.revalidate();
+cardsPanel.repaint();
+
+revalidate() digunakan untuk memperbarui tata letak komponen, sedangkan repaint() digunakan untuk menggambar ulang tampilan agar karakter baru langsung terlihat.
+
+# 9. Analisis Kompromi Sementara
+
+Pada Sprint #6, implementasi masih menggunakan ActionListener secara sederhana untuk menangani interaksi pengguna. Pemanggilan manager.addCharacter() juga masih dilakukan langsung dari View setelah input divalidasi. Pendekatan ini digunakan agar integrasi form dan Model dapat berjalan dengan baik selama tahap pembelajaran. Namun, cara tersebut belum sepenuhnya memisahkan tanggung jawab berdasarkan MVC. Pada Pertemuan 9, pemisahan proses melalui Controller diharapkan dapat membuat alur komunikasi antara View dan Model menjadi lebih terstruktur.
+
+# 10. Dokumentasi Analisis Google Docs
+[TP14] (https://docs.google.com/document/d/1HWI3337VprMgirrWta0_twFVFQPSeiR6KLDP8boiOAs/edit?usp=drive_link)
+
+## 11. Riwayat Pengembangan (Conventional Commits)
+
+Pengembangan Sprint #6 dilakukan secara bertahap agar setiap perubahan dapat diperiksa melalui riwayat Git.
+
+Contoh urutan commit:
+
+git add src/com/unpri/charactermanager/model/
+git commit -m "feat(model): add character validation rules"
+
+git add src/com/unpri/charactermanager/model/CharacterManager.java
+git commit -m "feat(model): add duplicate name checking"
+
+git add src/com/unpri/charactermanager/view/AppTheme.java
+git commit -m "style(view): update application theme"
+
+git add src/com/unpri/charactermanager/view/CharacterFormPanel.java
+git commit -m "feat(view): implement character input form"
+
+git add src/com/unpri/charactermanager/view/MainWindow.java src/com/unpri/charactermanager/Main.java
+git commit -m "feat(view): integrate form and refresh character list"
+
+git add README.md Screenshot/
+git commit -m "docs: document sprint 6 validation and testing"
+
+Perintah tersebut merupakan contoh tahapan commit. Sesuaikan dengan file dan perubahan yang benar-benar sudah dikerjakan.
+
+## 12. Kesimpulan
+
+Pada Sprint #6, Character Manager dikembangkan dengan menambahkan form input, validasi berlapis, serta integrasi antara View dan Model.
+
+Validasi pada View membantu pengguna memasukkan data dengan benar, sedangkan validasi pada Model memastikan aturan bisnis tetap diterapkan pada seluruh sumber data.
+
+Penambahan aturan khusus MAGE, pemeriksaan nama duplikat, dan pembaruan daftar karakter melalui refreshList() menjadi bagian dari peningkatan kualitas aplikasi.
+
+Melalui pengembangan ini, pemahaman mengenai pemilihan komponen Swing, validasi input, penanganan kesalahan, serta pemisahan tanggung jawab MVC dapat diterapkan secara langsung pada project Character Manager.
+
+Character Manager — Sprint #6
+Java Visual (SIH-6406)
+Universitas Prima Indonesia
+Fakultas Sains dan Teknologi

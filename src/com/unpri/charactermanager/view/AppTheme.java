@@ -1,10 +1,10 @@
-
 package com.unpri.charactermanager.view;
 
 import java.awt.Color;
 import java.awt.Font;
 import javax.swing.BorderFactory;
 import javax.swing.border.Border;
+
 import com.unpri.charactermanager.model.CharacterType;
 
 /**
@@ -16,6 +16,8 @@ public final class AppTheme {
     // ---------- Palet warna ----------
     public static final Color BG_MAIN = Color.decode("#480e39");
     public static final Color BG_STATUS = Color.decode("#1e1e2e");
+    public static final Color ERROR   = Color.decode("#ff7675"); // merah terang: terbaca di latar gelap
+    public static final Color SUCCESS = Color.decode("#55efc4");
 
     public static final Color TEXT_MAIN = Color.decode("#e4e1e3");
     public static final Color TEXT_MUTED = Color.decode("#a0a0b0");
@@ -41,29 +43,21 @@ public final class AppTheme {
 
     /** Menerjemahkan role menjadi warna kartu. */
     public static Color colorFor(CharacterType type) {
-        switch (type) {
-            case WARRIOR:
-                return Color.decode("#d63031");
-            case MAGE:
-                return Color.decode("#0984e3");
-            case ARCHER:
-                return Color.decode("#00b894");
-            default:
-                return Color.GRAY;
-        }
+        return switch (type) {
+            case WARRIOR -> Color.decode("#d63031");
+            case MAGE -> Color.decode("#0984e3");
+            case ARCHER -> Color.decode("#00b894");
+            default -> Color.GRAY;
+        };
     }
 
     /** Teks tooltip per role. */
     public static String describe(CharacterType type) {
-        switch (type) {
-            case WARRIOR:
-                return "Warrior: jarak dekat, HP tinggi";
-            case MAGE:
-                return "Mage: serangan sihir, HP rendah";
-            case ARCHER:
-                return "Archer: jarak jauh, seimbang";
-            default:
-                return "Role belum terdaftar";
-        }
+        return switch (type) {
+            case WARRIOR -> "Warrior: jarak dekat, HP tinggi";
+            case MAGE -> "Mage: serangan sihir, HP rendah";
+            case ARCHER -> "Archer: jarak jauh, seimbang";
+            default -> "Role belum terdaftar";
+        };
     }
 }
