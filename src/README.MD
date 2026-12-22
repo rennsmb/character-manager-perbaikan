@@ -154,21 +154,22 @@ Pengujian dilakukan menggunakan beberapa karakter dengan tipe, level, dan attack
 
 
 ## 📁 Struktur Folder Proyek (Sprint 2 - AP5 / TP5)
-CharacterManager/
+
+character-manager-perbaikan/
 │
 ├── src/
-│   ├── com/
-│   │   └── unpri/
-│   │       └── charactermanager/
-│   │           └── model/
-│   │               ├── Character.java
-│   │               ├── CharacterManager.java
-│   │               └── CharacterType.java
-│   │
-│   └── Main.java
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               ├── Main.java
+│               └── model/
+│                   ├── Character.java
+│                   └── CharacterType.java
 │
 ├── OUTPUT.03.png
 ├── output_tp5.png
+│   
+│
 └── README.md
 
 ## Analisis Bagian D TP5 (Google Docs)
