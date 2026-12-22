@@ -177,7 +177,7 @@ character-manager-perbaikan/
 └── README.md
 ```
 
-
+readme
 ## Analisis Bagian D TP5 (Google Docs)
 [TP05] (https://drive.google.com/file/d/1lgrbDsuZ1SNDt5Mzoey_uO7kUBmcxiTZ/view?usp=drive_link)
 
