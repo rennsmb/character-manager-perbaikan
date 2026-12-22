@@ -244,12 +244,22 @@ CharacterManager/
 
 
 # TP12 — Character Manager Sprint #5
-Pada sprint ini MainWindow naik dari v0.4 ke v0.5 dengan tata letak BorderLayout yang tetap rapi saat jendela diubah ukurannya. Empat wilayah terisi: header dan panel statistik (NORTH), daftar karakter berscroll (CENTER), legenda role (EAST), dan bar status (SOUTH). Package model tidak berubah sama sekali.
+Pada sprint ini, MainWindow dikembangkan dari versi v0.4 menjadi v0.5 dengan menggunakan BorderLayout. Tujuannya adalah membuat tampilan aplikasi tetap rapi dan responsif ketika ukuran jendela diubah.
 
+Empat wilayah utama yang digunakan:
 
+NORTH: Header dan panel statistik.
+
+CENTER: Daftar karakter menggunakan JScrollPane.
+
+EAST: Legenda jenis karakter menggunakan BoxLayout.Y_AXIS.
+
+SOUTH: Status bar yang menampilkan jumlah karakter dan versi aplikasi.
 # Wireframe
 
 !(WIREFRAME.png)
+
+### Hasil Implementasi
 
 # Jendela dilebarkan:
 
@@ -302,24 +312,45 @@ CharacterManager/
 ├──GANTI WARNA.png
 └── README.md
 
-## Panel tambahan: statistik GridLayout 2x2
-Panel statistik (total karakter, rata-rata level, level tertinggi, jumlah karakter level tinggi) saya taruh di bawah header. Saya memilih GridLayout 2x2 karena keempat statistik setara dan sebaiknya berukuran seragam, serta tetap tersusun dua kolom saat jendela dilebarkan. Layout yang saya tolak:
+##  Panel Tambahan: Statistik GridLayout 2x2
 
-- FlowLayout: sel berukuran sesuai isi (tidak seragam), dan bisa pindah baris sendiri ketika jendela menyempit sehingga susunan 2x2 tidak stabil.
-- BoxLayout: hanya menyusun pada satu sumbu, sehingga 2x2 membutuhkan panel bersarang tambahan.
-- GridBagLayout: terlalu rumit untuk empat sel yang ukurannya sama.
+Panel statistik menampilkan empat informasi:
 
-Bar status awalnya memakai FlowLayout, lalu saya ganti ke BorderLayout agar teks status menempel kiri dan versi menempel kanan, karena FlowLayout tidak bisa menempelkan elemen ke sisi kanan.
+Total karakter.
 
-Catatan: statistik dihitung di MainWindow dari list yang diterima. Idealnya perhitungan seperti itu berada di Model atau Controller, dan ini saya catat sebagai perbaikan untuk sprint berikutnya.
+Rata-rata level.
 
-## Bukti git diff: package model tidak berubah
-```text
-git diff HEAD~1 HEAD --stat -- src/com/unpri/charactermanager/model
-```
+Level tertinggi.
 
-Output perintah di atas kosong, artinya tidak ada perubahan di Character.java, CharacterType.java, maupun CharacterManager.java.
+Jumlah karakter dengan level tinggi.
 
+Saya memilih GridLayout 2x2 karena setiap statistik memiliki tingkat kepentingan yang sama dan dapat ditampilkan dalam empat sel berukuran seragam.
+
+Layout yang tidak dipilih:
+
+FlowLayout: Ukuran komponen mengikuti isi dan dapat berpindah baris ketika ruang menyempit.
+
+BoxLayout: Menyusun komponen pada satu sumbu sehingga memerlukan panel tambahan untuk membentuk susunan 2x2.
+
+GridBagLayout: Lebih kompleks daripada kebutuhan empat komponen yang ukurannya sama.
+
+Bar status menggunakan BorderLayout agar teks status berada di sisi kiri dan versi aplikasi berada di sisi kanan.
+
+## Bukti Package Model Tidak Berubah
+
+Pemeriksaan dilakukan menggunakan perintah:
+
+git diff HEAD~1 HEAD --stat -- src/com/unpri/charactermanager/model/
+
+Output kosong menunjukkan tidak ada perubahan pada package model di antara dua commit tersebut.
+
+File yang diperiksa:
+
+Character.java
+
+CharacterManager.java
+
+CharacterType.java
 
 
 ## Analisis Bagian D TP12 (Google Docs)

@@ -3,13 +3,14 @@ package com.unpri.charactermanager.view;
 
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterType;
+
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.GridLayout;
 import java.util.ArrayList;
+import java.util.Locale;
+
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -35,20 +36,31 @@ public class MainWindow extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    // =====================================
+    // LAYOUT UTAMA
+    // =====================================
+
     private void initComponents() {
 
         JPanel main = new JPanel(new BorderLayout(0, 10));
+
         main.setBackground(AppTheme.BG_MAIN);
-        main.setBorder(BorderFactory.createEmptyBorder(16, 16, 8, 16));
+        main.setBorder(
+                BorderFactory.createEmptyBorder(16, 16, 8, 16)
+        );
 
         main.add(createTopPanel(), BorderLayout.NORTH);
         main.add(createContentPanel(), BorderLayout.CENTER);
+        main.add(createLegendPanel(), BorderLayout.EAST);
         main.add(createStatusPanel(), BorderLayout.SOUTH);
 
         setContentPane(main);
     }
 
+    // =====================================
     // HEADER DAN STATISTIK
+    // =====================================
+
     private JPanel createTopPanel() {
 
         JPanel top = new JPanel();
@@ -62,14 +74,19 @@ public class MainWindow extends JFrame {
         title.setFont(AppTheme.FONT_TITLE);
         title.setForeground(AppTheme.TEXT_MAIN);
 
-        JLabel count = new JLabel(characterList.size() + " karakter");
+        JLabel count = new JLabel(
+                characterList.size() + " karakter"
+        );
+
         count.setFont(AppTheme.FONT_BODY);
         count.setForeground(AppTheme.GOLD);
 
         header.add(title, BorderLayout.WEST);
         header.add(count, BorderLayout.EAST);
 
-        header.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
+        header.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 42)
+        );
 
         top.add(header);
         top.add(Box.createVerticalStrut(12));
@@ -78,10 +95,16 @@ public class MainWindow extends JFrame {
         return top;
     }
 
-    // EMPAT KARTU STATISTIK
+    // =====================================
+    // PANEL STATISTIK GRIDLAYOUT 2 X 2
+    // =====================================
+
     private JPanel createStatisticsPanel() {
 
-        JPanel stats = new JPanel(new GridLayout(2, 2, 8, 8));
+        JPanel stats = new JPanel(
+                new GridLayout(2, 2, 8, 8)
+        );
+
         stats.setBackground(AppTheme.BG_MAIN);
 
         int total = characterList.size();
@@ -113,7 +136,7 @@ public class MainWindow extends JFrame {
 
         stats.add(createStatCard(
                 "Rata-rata level",
-                String.format(java.util.Locale.US, "%.2f", average)
+                String.format(Locale.US, "%.2f", average)
         ));
 
         stats.add(createStatCard(
@@ -129,23 +152,30 @@ public class MainWindow extends JFrame {
         return stats;
     }
 
-    // DESAIN KARTU STATISTIK
+    // =====================================
+    // KARTU STATISTIK
+    // =====================================
+
     private JPanel createStatCard(String label, String value) {
 
         JPanel card = new JPanel();
-        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
 
-        card.setBackground(new Color(12, 12, 26));
+        card.setLayout(
+                new BoxLayout(card, BoxLayout.Y_AXIS)
+        );
+
+        card.setBackground(AppTheme.STAT_CARD_BG);
+
         card.setBorder(
                 BorderFactory.createEmptyBorder(12, 14, 10, 14)
         );
 
         JLabel name = new JLabel(label);
         name.setFont(AppTheme.FONT_BODY);
-        name.setForeground(new Color(160, 165, 185));
+        name.setForeground(AppTheme.STAT_LABEL);
 
         JLabel number = new JLabel(value);
-        number.setFont(new Font("SansSerif", Font.BOLD, 23));
+        number.setFont(AppTheme.STAT_VALUE_FONT);
         number.setForeground(AppTheme.GOLD);
 
         card.add(name);
@@ -155,22 +185,36 @@ public class MainWindow extends JFrame {
         return card;
     }
 
-    // AREA DAFTAR KARAKTER DAN LEGENDA
+    // =====================================
+    // CONTENT DAFTAR KARAKTER
+    // =====================================
+
     private JPanel createContentPanel() {
 
-        JPanel content = new JPanel(new BorderLayout(10, 0));
+        JPanel content = new JPanel(
+                new BorderLayout(10, 0)
+        );
+
         content.setBackground(AppTheme.BG_MAIN);
 
-        content.add(createListArea(), BorderLayout.CENTER);
-        content.add(createLegendPanel(), BorderLayout.EAST);
+        content.add(
+                createListArea(),
+                BorderLayout.CENTER
+        );
 
         return content;
     }
 
-    // DAFTAR KARAKTER
+    // =====================================
+    // DAFTAR KARAKTER DENGAN SCROLLPANE
+    // =====================================
+
     private JScrollPane createListArea() {
 
-        JPanel cards = new JPanel(new GridLayout(0, 1, 0, 8));
+        JPanel cards = new JPanel(
+                new GridLayout(0, 1, 0, 8)
+        );
+
         cards.setBackground(AppTheme.BG_MAIN);
 
         for (Character c : characterList) {
@@ -178,7 +222,9 @@ public class MainWindow extends JFrame {
         }
 
         JPanel holder = new JPanel(new BorderLayout());
+
         holder.setBackground(AppTheme.BG_MAIN);
+
         holder.setBorder(
                 BorderFactory.createEmptyBorder(8, 0, 8, 0)
         );
@@ -187,14 +233,25 @@ public class MainWindow extends JFrame {
 
         JScrollPane scroll = new JScrollPane(holder);
 
+        scroll.setPreferredSize(
+                new Dimension(480, 400)
+        );
+
         scroll.setBorder(null);
-        scroll.getViewport().setBackground(AppTheme.BG_MAIN);
+
+        scroll.getViewport().setBackground(
+                AppTheme.BG_MAIN
+        );
+
         scroll.getVerticalScrollBar().setUnitIncrement(16);
 
         return scroll;
     }
 
+    // =====================================
     // KARTU KARAKTER
+    // =====================================
+
     private JLabel createCharacterLabel(Character c) {
 
         String info = c.getName()
@@ -207,12 +264,17 @@ public class MainWindow extends JFrame {
 
         lbl.setFont(AppTheme.FONT_BODY);
         lbl.setForeground(AppTheme.TEXT_LIGHT);
-        lbl.setBackground(AppTheme.colorFor(c.getType()));
+        lbl.setBackground(
+                AppTheme.colorFor(c.getType())
+        );
 
         lbl.setOpaque(true);
         lbl.setBorder(AppTheme.CARD_BORDER);
 
-        lbl.setToolTipText(AppTheme.describe(c.getType()));
+        lbl.setToolTipText(
+                AppTheme.describe(c.getType())
+        );
+
         lbl.setCursor(
                 Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
         );
@@ -220,19 +282,27 @@ public class MainWindow extends JFrame {
         return lbl;
     }
 
+    // =====================================
     // LEGENDA ROLE
+    // =====================================
+
     private JPanel createLegendPanel() {
 
         JPanel legend = new JPanel();
-        legend.setLayout(new BoxLayout(legend, BoxLayout.Y_AXIS));
+
+        legend.setLayout(
+                new BoxLayout(legend, BoxLayout.Y_AXIS)
+        );
 
         legend.setBackground(AppTheme.BG_MAIN);
+
         legend.setBorder(
                 BorderFactory.createEmptyBorder(8, 0, 8, 0)
         );
 
         JLabel head = new JLabel("Legenda Role");
-        head.setFont(new Font("SansSerif", Font.BOLD, 17));
+
+        head.setFont(AppTheme.LEGEND_TITLE_FONT);
         head.setForeground(AppTheme.TEXT_MAIN);
 
         legend.add(head);
@@ -248,7 +318,9 @@ public class MainWindow extends JFrame {
             chip.setFont(AppTheme.FONT_MONO);
             chip.setBorder(AppTheme.CARD_BORDER);
 
-            chip.setToolTipText(AppTheme.describe(type));
+            chip.setToolTipText(
+                    AppTheme.describe(type)
+            );
 
             legend.add(chip);
             legend.add(Box.createVerticalStrut(7));
@@ -259,24 +331,30 @@ public class MainWindow extends JFrame {
         return legend;
     }
 
-    // FOOTER
+    // =====================================
+    // STATUS BAR
+    // =====================================
+
     private JPanel createStatusPanel() {
 
         JPanel status = new JPanel(new BorderLayout());
 
         status.setBackground(AppTheme.BG_STATUS);
+
         status.setBorder(
                 BorderFactory.createEmptyBorder(7, 12, 7, 12)
         );
 
         JLabel left = new JLabel(
-                "Total: " + characterList.size() + " karakter  |  Siap"
+                "Total: " + characterList.size()
+                + " karakter  |  Siap"
         );
 
         left.setFont(AppTheme.FONT_MONO);
         left.setForeground(AppTheme.TEXT_MUTED);
 
         JLabel version = new JLabel("v0.5");
+
         version.setFont(AppTheme.FONT_MONO);
         version.setForeground(AppTheme.TEXT_MUTED);
 
